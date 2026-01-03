@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Cart{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="fw-bold text-center mb-4">
+        Keranjang <span class="text-warning">Belanja</span>
+    </h2>
+
+    {% if cart %}
+    <div class="row">
+        {% for item in cart %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                <img src="{{ url_for('static', filename='image/' ~ item.image) }}"
+                     class="card-img-top" alt="{{ item.name }}">
+                <div class="card-body text-center">
+                    <h5 class="fw-bold">{{ item.name }}</h5>
+                    <p class="text-danger fw-bold">Rp {{ "{:,.0f}".format(item.price) }}</p>
+                    <a href="{{ url_for('remove_cart', product_id=item.id) }}" 
+                       class="btn btn-outline-danger btn-sm w-100">
+                        Hapus
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('order') }}#order-form" class="btn btn-danger btn-lg">Checkout</a>
+    </div>
+
+    {% else %}
+    <h5 class="text-center text-muted">Keranjang masih kosong.</h5>
+    {% endif %}
+</div>
+{% endblock %}

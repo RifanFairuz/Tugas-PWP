@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Website</title>
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}">
+            Fairuz
+            <img src="{{ url_for('static', filename='image/logo.png') }}" width="50" class="ms-2">
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Menu -->
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav fw-semibold ms-5">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#Home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#About">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#Menu">Menu</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#Gallery">Gallery</a></li>
+                {% if not session.get('user_id') %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#Review">Review</a></li>
+                {% endif %}
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}#Location">Lokasi</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('order') }}">Order</a></li>
+
+                {% if session.get('user_id') %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('profile') }}">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('logout') }}">Logout</a></li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+                {% endif %}
+            </ul>
+            <div class="d-none d-lg-flex align-items-center gap-4 fs-4 ms-auto">
+                <a class="nav-link fs-5" href="{{ url_for('search') }}"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a class="nav-link fs-5" href="{{ url_for('wishlist') }}"><i class="fa-solid fa-heart"></i></a>
+                <a class="nav-link fs-5" href="{{ url_for('cart') }}"><i class="fa-solid fa-cart-shopping"></i></a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- HERO -->
+<section id="Home" class="hero container">
+    <div class="row align-items-center">
+        <div class="col-lg-6">
+            <h1>
+                Get Fresh <span class="text-warning font">Food</span><br>
+                In an Easy Way
+            </h1>
+            <p class="mt-3 text-secondary fs-5">
+                Mari beli makanan segar kami untuk memenuhi kebutuhan harian Anda dengan kualitas terbaik dan layanan terpercaya.
+            </p>
+            <a href="{% if session.get('user_id') %}{{ url_for('order') }}{% else %}{{ url_for('login') }}{% endif %}" 
+                class="btn btn-danger btn-lg px-4 mt-3">
+                    Order Now <i class="fa-solid fa-angle-right ms-2"></i>
+            </a>
+        </div>
+        <div class="col-lg-6 text-center">
+            <img src="{{ url_for('static', filename='image/main_img.png') }}" class="img-fluid">
+        </div>
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section id="About" class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-center mb-4 mb-lg-0">
+                <img src="{{ url_for('static', filename='image/Food-Plate.png') }}" class="img-fluid">
+            </div>
+            <div class="col-lg-6">
+                <h1 class="fw-bold"><span class="text-warning font">About</span> Us</h1>
+                <p class="mt-4 fs-5 text-secondary">
+                    Kami menyediakan makanan segar berkualitas tinggi dengan pelayanan yang cepat dan terpercaya, sehingga setiap pelanggan dapat menikmati pengalaman belanja yang mudah, nyaman, dan bebas repot.
+                </p>
+                <a href="{% if session.get('user_id') %}{{ url_for('order') }}{% else %}{{ url_for('login') }}{% endif %}" 
+                    class="btn btn-danger btn-lg px-4 mt-3">
+                        Order Now <i class="fa-solid fa-angle-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MENU -->
+<section id="Menu" class="py-5">
+    <div class="container">
+        <h1 class="text-center fw-bold mb-5">
+            Our <span class="text-warning font">Menu</span>
+        </h1>
+        <div class="row g-4">
+            <div class="col-md-4 col-lg-3">
+                <div class="card shadow menu-card">
+                    <img src="{{ url_for('static', filename='image/buger.jpg') }}" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold">Burger</h5>
+                        <p class="text-secondary">
+                            Ingin makan enak tanpa ribet? Pesan burger segar kami sekarang dan rasakan kelezatannya
+                        </p>
+                        <h4 class="text-danger">20.000</h4>
+                        <div class="d-flex justify-content-center align-items-center gap-2">
+                            <a href="{% if session.get('user_id') %}{{ url_for('order') }}#order-form{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-outline-danger btn-sm">
+                                Order Now
+                            </a>
+                            <a href="{% if session.get('user_id') %}{{ url_for('add_cart', product_id=1) }}{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center"
+                               style="width:45px;height:45px;" title="Tambah ke Keranjang">
+                                <i class="fas fa-cart-shopping"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Hot Dog -->
+            <div class="col-md-4 col-lg-3">
+                <div class="card shadow menu-card">
+                    <img src="{{ url_for('static', filename='image/Hot_dog.jpg') }}" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold">Hot Dog</h5>
+                        <p class="text-secondary">
+                            Ingin camilan cepat tapi tetap nikmat? Pesan hot dog fresh kami dan rasakan kelezatannya sekarang!
+                        </p>
+                        <h4 class="text-danger">25.000</h4>
+                        <div class="d-flex justify-content-center align-items-center gap-2">
+                            <a href="{% if session.get('user_id') %}{{ url_for('order') }}#order-form{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-outline-danger btn-sm">
+                                Order Now
+                            </a>
+                            <a href="{% if session.get('user_id') %}{{ url_for('add_cart', product_id=2) }}{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center"
+                               style="width:45px;height:45px;">
+                                <i class="fas fa-cart-shopping"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="card shadow menu-card">
+                    <img src="{{ url_for('static', filename='image/ice_cream.jpg') }}" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold">Ice Cream</h5>
+                        <p class="text-secondary">
+                            Ice cream kami diolah dengan tekstur lembut dan rasa yang kaya, membuat setiap scoop terasa memanjakan lidah.
+                        </p>
+                        <h4 class="text-danger">10.000</h4>
+                        <div class="d-flex justify-content-center align-items-center gap-2">
+                            <a href="{% if session.get('user_id') %}{{ url_for('order') }}#order-form{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-outline-danger btn-sm">
+                                Order Now
+                            </a>
+                            <a href="{% if session.get('user_id') %}{{ url_for('add_cart', product_id=3) }}{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center"
+                               style="width:45px;height:45px;">
+                                <i class="fas fa-cart-shopping"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="card shadow menu-card">
+                    <img src="{{ url_for('static', filename='image/chocolate_Drink.jpg') }}" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold">Chocolate Drink</h5>
+                        <p class="text-secondary">
+                            Chocolate drink kami memiliki rasa coklat yang kuat namun lembut, cocok dinikmati kapan saja untuk mood booster instan.
+                        </p>
+                        <h4 class="text-danger">10.000</h4>
+                        <div class="d-flex justify-content-center align-items-center gap-2">
+                            <a href="{% if session.get('user_id') %}{{ url_for('order') }}#order-form{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-outline-danger btn-sm">
+                                Order Now
+                            </a>
+                            <a href="{% if session.get('user_id') %}{{ url_for('add_cart', product_id=4) }}{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center"
+                               style="width:45px;height:45px;">
+                                <i class="fas fa-cart-shopping"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="card shadow menu-card">
+                    <img src="{{ url_for('static', filename='image/pizza.jpg') }}" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold">Pizza</h5>
+                        <p class="text-secondary">
+                            Pizza kami dibuat dari adonan fresh, saus spesial, dan keju melimpah, dipanggang sempurna untuk rasa yang tak terlupakan.
+                        </p>
+                        <h4 class="text-danger">30.000</h4>
+                        <div class="d-flex justify-content-center align-items-center gap-2">
+                            <a href="{% if session.get('user_id') %}{{ url_for('order') }}#order-form{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-outline-danger btn-sm">
+                                Order Now
+                            </a>
+                            <a href="{% if session.get('user_id') %}{{ url_for('add_cart', product_id=5) }}{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center"
+                               style="width:45px;height:45px;">
+                                <i class="fas fa-cart-shopping"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="card shadow menu-card">
+                    <img src="{{ url_for('static', filename='image/pasta.jpg') }}" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold">Pasta</h5>
+                        <p class="text-secondary">
+                            Mau hidangan hangat dan nikmat? Pesan pasta favoritmu sekarang dan rasakan sensasi saus creamy yang bikin ketagihan!
+                        </p>
+                        <h4 class="text-danger">10.000</h4>
+                        <div class="d-flex justify-content-center align-items-center gap-2">
+                            <a href="{% if session.get('user_id') %}{{ url_for('order') }}#order-form{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-outline-danger btn-sm">
+                                Order Now
+                            </a>
+                            <a href="{% if session.get('user_id') %}{{ url_for('add_cart', product_id=6) }}{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center"
+                               style="width:45px;height:45px;">
+                                <i class="fas fa-cart-shopping"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="card shadow menu-card">
+                    <img src="{{ url_for('static', filename='image/sandwich.jpg') }}" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold">Sandwich</h5>
+                        <p class="text-secondary">
+                            Sandwich kami dibuat dari roti lembut, sayuran fresh, dan isian premium yang diracik untuk menghadirkan rasa yang ringan namun memuaskan.
+                        </p>
+                        <h4 class="text-danger">15.000</h4>
+                        <div class="d-flex justify-content-center align-items-center gap-2">
+                            <a href="{% if session.get('user_id') %}{{ url_for('order') }}#order-form{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-outline-danger btn-sm">
+                                Order Now
+                            </a>
+                            <a href="{% if session.get('user_id') %}{{ url_for('add_cart', product_id=7) }}{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center"
+                               style="width:45px;height:45px;">
+                                <i class="fas fa-cart-shopping"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <div class="card shadow menu-card">
+                    <img src="{{ url_for('static', filename='image/juse.jpg') }}" class="card-img-top">
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold">Juse Segar</h5>
+                        <p class="text-secondary">
+                            Jus segar kami dibuat dari buah asli pilihan tanpa tambahan berlebihan, menghasilkan rasa alami yang benar-benar menyegarkan.
+                        </p>
+                        <h4 class="text-danger">10.000</h4>
+                        <div class="d-flex justify-content-center align-items-center gap-2">
+                            <a href="{% if session.get('user_id') %}{{ url_for('order') }}#order-form{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-outline-danger btn-sm">
+                                Order Now
+                            </a>
+                            <a href="{% if session.get('user_id') %}{{ url_for('add_cart', product_id=8) }}{% else %}{{ url_for('login') }}{% endif %}"
+                               class="btn btn-warning rounded-circle d-flex align-items-center justify-content-center"
+                               style="width:45px;height:45px;">
+                                <i class="fas fa-cart-shopping"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="{% if session.get('user_id') %}{{ url_for('order') }}{% else %}{{ url_for('login') }}{% endif %}"
+                   class="btn btn-warning px-5 py-2 fw-bold">
+                    Menu Selengkapnya →
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- GALLERY -->
+<section id="Gallery" class="py-5 bg-light">
+    <div class="container">
+        <h1 class="text-center fw-bold mb-4">Our <span class="text-warning font">Gallery</span></h1>
+        <div class="row g-4 gallery">
+            <div class="col-md-4"><img src="{{ url_for('static', filename='image/gallary_1.jpg') }}" class="img-fluid w-100"></div>
+            <div class="col-md-4"><img src="{{ url_for('static', filename='image/gallary_2.jpg') }}" class="img-fluid w-100"></div>
+            <div class="col-md-4"><img src="{{ url_for('static', filename='image/gallary_3.jpg') }}" class="img-fluid w-100"></div>
+            <div class="col-md-4"><img src="{{ url_for('static', filename='image/gallary_4.jpg') }}" class="img-fluid w-100"></div>
+            <div class="col-md-4"><img src="{{ url_for('static', filename='image/gallary_6.jpg') }}" class="img-fluid w-100"></div>
+            <div class="col-md-4"><img src="{{ url_for('static', filename='image/Spanchi.jpg') }}" class="img-fluid w-100"></div>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEW -->
+<section id="Review" class="py-5">
+    <div class="container">
+        <h1 class="text-center fw-bold mb-5">Customer <span class="text-warning font">Review</span></h1>
+        <h3 class="font text-center">Apa Kata Mereka Tentang Menu Kami? </h3>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card shadow text-center p-3 review">
+                    <img src="{{ url_for('static', filename='image/rifan1.png') }}" class="mx-auto rounded-circle">
+                    <h4 class="mt-3">Ahmad Rifan Fairuz</h4>
+                    ⭐⭐⭐⭐⭐
+                    <p class="text-secondary mt-2">Burgernya juicy banget! Dagingnya tebal dan fresh, rotinya lembut, dan sausnya pas. Ini sih langsung jadi burger favorit saya.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card shadow text-center p-3 review">
+                    <img src="{{ url_for('static', filename='image/rifan1.png') }}" class="mx-auto rounded-circle">
+                    <h4 class="mt-3">Nur Rofiq</h4>
+                    ⭐⭐⭐⭐⭐
+                    <p class="text-secondary mt-2">Pizzanya super cheesy dan topping-nya nggak pelit. Datang masih hangat dan aromanya langsung bikin lapar. Wajib coba!</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card shadow text-center p-3 review">
+                    <img src="{{ url_for('static', filename='image/rifan1.png') }}" class="mx-auto rounded-circle">
+                    <h4 class="mt-3">Ahmad Wahyudi</h4>
+                    ⭐⭐⭐⭐⭐
+                    <p class="text-secondary mt-2">RHot dognya mantap! Sosisnya besar dan juicy, roti empuk, dan sausnya bikin nagih. Porsinya juga pas banget, Wajib kalian cobain!</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card shadow text-center p-3 review">
+                    <img src="{{ url_for('static', filename='image/rifan1.png') }}" class="mx-auto rounded-circle">
+                    <h4 class="mt-3">Imam Zunaidi</h4>
+                    ⭐⭐⭐⭐⭐
+                    <p class="text-secondary mt-2">Pastanya creamy dan rasanya rich! Sausnya beraroma khas dan teksturnya lembut. Kualitas premium banget. Wajib kalian cobain!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Location -->
+<section id="Location" class="py-5 bg-light">
+    <div class="container">
+        <h1 class="text-center fw-bold mb-4">
+            Lokasi <span class="text-warning font">Kami</span>
+        </h1>
+        <div class="row g-4 align-items-stretch">
+            <!-- MAP -->
+            <div class="col-lg-6 d-flex">
+                <div class="w-100 bg-white rounded shadow overflow-hidden">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3355.4254827072714!2d111.0224836741503!3d-6.449944793541456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e71333952c0d323%3A0xe00c9232891705dc!2sProduksi%20Bata%20Merah!5e1!3m2!1sid!2sid!4v1737272231205!5m2!1sid!2sid"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        style="width: 100%; height: 100%; min-height: 360px; border: 0;">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- CONTACT INFO -->
+            <div class="col-lg-6 d-flex">
+                <div class="w-100 bg-white rounded shadow p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <h4 class="fw-bold mb-3">Informasi Kontak</h4>
+                        <p class="mb-2">
+                            <i class="fa-solid fa-location-dot text-danger me-2"></i>
+                            Desa Jatimulya, Kabupaten Pati, Jawa Tengah
+                        </p>
+                        <p class="mb-2">
+                            <i class="fa-solid fa-phone text-danger me-2"></i>
+                            +62 852-2535-9497
+                        </p>
+                        <p class="mb-2">
+                            <i class="fa-solid fa-envelope text-danger me-2"></i>
+                            fairuzfood@gmail.com
+                        </p>
+                        <hr>
+                        <h5 class="fw-bold mb-2">Jam Operasional</h5>
+                        <p class="mb-1">Senin - Jumat: 08:00 - 21:00</p>
+                        <p class="mb-1">Sabtu - Minggu: 09:00 - 22:00</p>
+                    </div>
+                    <!-- BUTTON WA -->
+                    <div class="mt-4">
+                        <a href="https://wa.me/6281234567890?text=Halo%20kak,%20saya%20ingin%20memesan%20makanan%20😊"
+                           target="_blank"
+                           class="btn btn-danger w-100 py-3 fw-bold shadow-sm"
+                           style="border-radius: 12px; font-size: 1.1rem;">
+                            <i class="fa-brands fa-whatsapp me-2"></i>
+                            Chat via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="pt-5 pb-2 bg-light">
+    <div class="container">
+        <div class="row text-center text-md-start">
+            <!-- Location -->
+            <div class="col-md-2 mb-4">
+                <h5 class="fw-bold mb-3">Location</h5>
+                <ul class="nav flex-column small">
+                    <li class="nav-item"><span class="nav-link p-0 text-dark">Yogyakarta</span></li>
+                    <li class="nav-item"><span class="nav-link p-0 text-dark">Klaten</span></li>
+                    <li class="nav-item"><span class="nav-link p-0 text-dark">Semarang</span></li>
+                    <li class="nav-item"><span class="nav-link p-0 text-dark">Pati</span></li>
+                    <li class="nav-item"><span class="nav-link p-0 text-dark">Jepara</span></li>
+                    <li class="nav-item"><span class="nav-link p-0 text-dark">Magelang</span></li>
+                </ul>
+            </div>
+            <!-- Quick Link -->
+            <div class="col-md-2 mb-4">
+                <h5 class="fw-bold mb-3">Quick Link</h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a href="#Home" class="nav-link p-0 text-dark">Home</a></li>
+                    <li class="nav-item"><a href="#About" class="nav-link p-0 text-dark">About</a></li>
+                    <li class="nav-item"><a href="#Menu" class="nav-link p-0 text-dark">Menu</a></li>
+                    <li class="nav-item"><a href="#Gallery" class="nav-link p-0 text-dark">Gallery</a></li>
+                    <li class="nav-item"><a href="#Review" class="nav-link p-0 text-dark">Review</a></li>
+                    <li class="nav-item"><a href="#Order" class="nav-link p-0 text-dark">Order</a></li>
+                </ul>
+            </div>
+            <!-- Contact -->
+            <div class="col-md-3 mb-4">
+                <h5 class="fw-bold mb-3">Contact</h5>
+                <ul class="nav flex-column small">
+                    <li class="nav-item">
+                        <a href="https://wa.me/629412345689" target="_blank" class="nav-link p-0 text-dark">
+                            +6294 1234 5689
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="https://wa.me/6285225359497" target="_blank" class="nav-link p-0 text-dark">
+                            +62 852 2535 9497
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="mailto:rifanfairus@gmail.com" class="nav-link p-0 text-dark">
+                            rifanfairus@gmail.com
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="mailto:fairuzfood@gmail.com" class="nav-link p-0 text-dark">
+                            fairuzfood@gmail.com
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+            <!-- Our Service -->
+            <div class="col-md-3 mb-4">
+                <h5 class="fw-bold mb-3">Our Service</h5>
+
+                <ul class="nav flex-column small">
+                    <li class="nav-item"><span class="nav-link p-0 text-dark">Fast Delivery</span></li>
+                    <li class="nav-item"><span class="nav-link p-0 text-dark">Easy Payments</span></li>
+                    <li class="nav-item"><span class="nav-link p-0 text-dark">24 x 7 Service</span></li>
+                </ul>
+            </div>
+
+            <!-- Social -->
+            <div class="col-md-2 mb-4 text-center text-md-start">
+                <h5 class="fw-bold mb-3">Follows</h5>
+
+                <div class="mb-3 d-flex justify-content-md-start justify-content-center gap-3">
+                    <a href="https://www.facebook.com/acmad.r.fairuz?mibextid=ZbWKwL" class="text-dark fs-4"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://wa.me/6285225359497" class="text-dark fs-4"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://istagram.com/rif_2505" class="text-dark fs-4"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://fa-twitter" class="text-dark fs-4"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="https://fa-linkedin-in" class="text-dark fs-4"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+
+                <p class="m-3 small">
+                    Designed by <span class="fw-bold">Ahmad Rif'an Fairuz</span>
+                </p>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

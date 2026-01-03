@@ -1,0 +1,62 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h4 class="fw-bold mb-4">Kelola Stok Produk</h4>
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light text-center">
+                    <tr>
+                        <th>No</th>
+                        <th>Produk</th>
+                        <th>Stok Saat Ini</th>
+                        <th>Tambah / Kurangi</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for p in products %}
+                <tr>
+                    <td class="text-center">{{ loop.index }}</td>
+                    <td class="fw-semibold">{{ p.name }}</td>
+                    <td class="text-center">
+                        <span class="badge bg-primary fs-6">
+                            {{ p.stock }}
+                        </span>
+                    </td>
+                    <td style="width:180px">
+                        <form method="POST"
+                              action="{{ url_for('update_stock', id=p.id) }}"
+                              class="d-flex gap-2">
+                            <input type="number"
+                                   name="jumlah"
+                                   min="1"
+                                   class="form-control"
+                                   placeholder="Jumlah"
+                                   required>
+                            <select name="aksi" class="form-select">
+                                <option value="tambah">Tambah</option>
+                                <option value="kurang">Kurangi</option>
+                            </select>
+                    </td>
+                    <td class="text-center">
+                        <button class="btn btn-danger btn-sm">
+                            Update
+                        </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">
+                        Tidak ada produk
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

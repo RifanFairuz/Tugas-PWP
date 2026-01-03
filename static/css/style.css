@@ -1,0 +1,75 @@
+/* General */
+body {
+    scroll-behavior: smooth;
+    padding-top: var(--navbar-height);
+}
+:root {
+    --navbar-height: 70px;
+}
+
+section {
+    scroll-margin-top: 50px;
+}
+
+/* Navbar */
+.navbar {
+    padding: 15px 0;
+    background: #ffffff !important;
+}
+
+.navbar-brand {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    font-size: 18px;
+    margin: 0 10px;
+    transition: .3s;
+}
+
+.nav-link:hover {
+    color: #dc3545 !important;
+}
+
+/* Hero Section */
+.hero {
+    padding: 160px 0 100px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* Menu Section */
+.menu-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Gallery */
+.gallery img {
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Review */
+.review img {
+    width: 100px;
+}
+
+/* Footer */
+footer {
+    background: #ffffff;
+    border-top: 1px solid #e6e6e6;
+    padding: 40px 0;
+}
+
+/* Custom Font */
+.font {
+    font-family: "MV Boli", cursive;
+}

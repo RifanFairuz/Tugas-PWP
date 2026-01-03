@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Search - Fairuz Food{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <h2 class="fw-bold text-center mb-4">
+        Cari Menu Favoritmu di Fairuz Food
+    </h2>
+    <form method="get" action="{{ url_for('search') }}" class="d-flex justify-content-center mb-4">
+        <input type="text" class="form-control w-50" name="q"
+               placeholder="Cari menu..."
+               value="{{ keyword }}">
+        <button class="btn btn-danger ms-2">Search</button>
+    </form>
+    {% if keyword %}
+        <h5 class="text-center mb-4">
+            Hasil pencarian untuk: <span class="text-warning">{{ keyword }}</span>
+        </h5>
+        {% if results %}
+        <div class="row">
+            {% for item in results %}
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="card shadow-sm h-100">
+                    <img src="{{ url_for('static', filename='image/' ~ item.image) }}"
+                         class="card-img-top" alt="{{ item.name }}">
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">{{ item.name }}</h5>
+                        <p class="text-danger fw-bold">
+                            Rp {{ "{:,.0f}".format(item.price) }}
+                        </p>
+                        <a href="{{ url_for('add_wishlist', product_id=item.id) }}"
+                           class="btn btn-outline-danger btn-sm w-100 mb-2">
+                            + Wishlist
+                        </a>
+                        <a href="{{ url_for('add_cart', product_id=item.id) }}"
+                           class="btn btn-danger btn-sm w-100">
+                            + Add to Cart
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <h5 class="text-center text-muted">
+            Produk tidak ditemukan
+        </h5>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

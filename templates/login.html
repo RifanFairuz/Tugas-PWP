@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Fairuz Food{% endblock %}
+
+{% block content %}
+<!-- Login Section -->
+<section class="vh-100 d-flex align-items-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card shadow-lg rounded-4">
+                    <div class="card-body p-5">
+                        <h2 class="text-center mb-4 fw-bold">Login</h2>
+                        <p class="text-center text-muted mb-4">Selamat datang kembali! Silakan masuk untuk melanjutkan.</p>
+                        
+                        <form method="POST" action="{{ url_for('login') }}">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Email</label>
+                                <input type="email" class="form-control form-control-lg" name="email" placeholder="Masukkan email" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Password</label>
+                                <input type="password" class="form-control form-control-lg" name="password" placeholder="Masukkan password" required>
+                            </div>
+
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-warning btn-lg fw-bold text-dark">
+                                    <i class="fas fa-right-to-bracket me-2"></i>Login
+                                </button>
+                            </div>
+
+                            <p class="text-center mb-0">
+                                Belum punya akun? 
+                                <a href="{{ url_for('register') }}" class="text-warning fw-semibold">Daftar di sini</a>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
